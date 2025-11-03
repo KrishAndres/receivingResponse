@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sari-Sari Store - Classic Pinoy Snacks</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #dbeafe 0%, #fef9c3 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(30, 64, 175, 0.3);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            font-family: 'Comic Sans MS', cursive;
+            color: #ffd700;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header p {
+            font-size: 1.4rem;
+            opacity: 0.9;
+            font-weight: bold;
+            position: relative;
+            z-index: 2;
+        }
+
+        .snacks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .snack-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 3px solid #1e40af;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .snack-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(30, 64, 175, 0.2);
+        }
+
+        .snack-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #1e40af, #ffd700, #1e40af);
+        }
+
+        .snack-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .snack-name {
+            font-size: 1.8rem;
+            color: #1e40af;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .snack-price {
+            font-size: 1.4rem;
+            color: #1e40af;
+            font-weight: bold;
+            background: #fef9c3;
+            padding: 8px 15px;
+            border-radius: 25px;
+            display: inline-block;
+            border: 2px dashed #1e40af;
+        }
+
+        .snack-image {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 3px solid #ffd700;
+            background: linear-gradient(45deg, #fef9c3, #fef3c7);
+            padding: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #1e40af;
+            font-size: 1.1rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #1e40af;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.3);
+        }
+
+        .buy-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #1e40af, #3b82f6);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .buy-btn:hover {
+            background: linear-gradient(45deg, #1e3a8a, #1e40af);
+            transform: scale(1.05);
+        }
+
+        .buy-btn:active {
+            transform: scale(0.95);
+        }
+
+        .response {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success {
+            background: linear-gradient(45deg, #dbeafe, #d1e0ff);
+            color: #1e40af;
+            border: 2px solid #1e40af;
+        }
+
+        .error {
+            background: linear-gradient(45deg, #fef3c7, #fef9c3);
+            color: #92400e;
+            border: 2px solid #f59e0b;
+        }
+
+        .response strong {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .store-info {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+            border: 3px solid #ffd700;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .store-info h3 {
+            color: #1e40af;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .snacks-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .snack-card {
+                padding: 20px;
+            }
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #1e40af;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Sari-Sari Store</h1>
+            <p>Classic Pinoy Snacks - Order Your Favorite Nostalgic Treats!</p>
+        </div>
+        
+        <div class="snacks-grid">
+            <!-- Mikmik -->
+            <div class="snack-card">
+                <div class="snack-header">
+                    <div class="snack-name">Mikmik</div>
+                    <div class="snack-price">₱8 per pack</div>
+                </div>
+                <img src="https://www.srssulit.com/wp-content/uploads/products/7548-1.png" 
+                     alt="Mikmik" class="snack-image">
+                <form class="snack-form">
+                    <input type="hidden" name="snack" value="Mikmik">
+                    <input type="hidden" name="price" value="8">
+                    <div class="form-group">
+                        <label for="cash1">Cash Amount (₱):</label>
+                        <input type="number" id="cash1" name="cash" min="0" step="0.01" placeholder="Enter cash amount" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity1">Quantity:</label>
+                        <input type="number" id="quantity1" name="quantity" min="1" placeholder="Enter quantity" required>
+                    </div>
+                    <button type="submit" class="buy-btn">Bili Na!</button>
+                </form>
+                <div class="loading" id="loading1">
+                    <div class="loading-spinner"></div>
+                </div>
+                <div id="response1" class="response"></div>
+            </div>
+
+            <!-- White Rabbit -->
+            <div class="snack-card">
+                <div class="snack-header">
+                    <div class="snack-name">White Rabbit</div>
+                    <div class="snack-price">₱15 per pack</div>
+                </div>
+                <img src="https://www.srssulit.com/wp-content/uploads/products/13938-1.png" 
+                     alt="White Rabbit" class="snack-image">
+                <form class="snack-form">
+                    <input type="hidden" name="snack" value="White Rabbit">
+                    <input type="hidden" name="price" value="15">
+                    <div class="form-group">
+                        <label for="cash2">Cash Amount (₱):</label>
+                        <input type="number" id="cash2" name="cash" min="0" step="0.01" placeholder="Enter cash amount" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity2">Quantity:</label>
+                        <input type="number" id="quantity2" name="quantity" min="1" placeholder="Enter quantity" required>
+                    </div>
+                    <button type="submit" class="buy-btn">Bili Na!</button>
+                </form>
+                <div class="loading" id="loading2">
+                    <div class="loading-spinner"></div>
+                </div>
+                <div id="response2" class="response"></div>
+            </div>
+
+            <!-- Marie Biscuits -->
+            <div class="snack-card">
+                <div class="snack-header">
+                    <div class="snack-name">Marie Biscuits</div>
+                    <div class="snack-price">₱12 per pack</div>
+                </div>
+                <img src="https://www.rebisco.com.ph/819-thickbox_default/rebisco-marie-time.jpg" 
+                     alt="Marie Biscuits" class="snack-image">
+                <form class="snack-form">
+                    <input type="hidden" name="snack" value="Marie Biscuits">
+                    <input type="hidden" name="price" value="12">
+                    <div class="form-group">
+                        <label for="cash3">Cash Amount (₱):</label>
+                        <input type="number" id="cash3" name="cash" min="0" step="0.01" placeholder="Enter cash amount" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity3">Quantity:</label>
+                        <input type="number" id="quantity3" name="quantity" min="1" placeholder="Enter quantity" required>
+                    </div>
+                    <button type="submit" class="buy-btn">Bili Na!</button>
+                </form>
+                <div class="loading" id="loading3">
+                    <div class="loading-spinner"></div>
+                </div>
+                <div id="response3" class="response"></div>
+            </div>
+
+            <!-- Bubble Joe -->
+            <div class="snack-card">
+                <div class="snack-header">
+                    <div class="snack-name">Bubble Joe</div>
+                    <div class="snack-price">₱10 per pack</div>
+                </div>
+                <img src="https://www.srssulit.com/wp-content/uploads/products/274-1.png" 
+                     alt="Bubble Joe" class="snack-image">
+                <form class="snack-form">
+                    <input type="hidden" name="snack" value="Bubble Joe">
+                    <input type="hidden" name="price" value="10">
+                    <div class="form-group">
+                        <label for="cash4">Cash Amount (₱):</label>
+                        <input type="number" id="cash4" name="cash" min="0" step="0.01" placeholder="Enter cash amount" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity4">Quantity:</label>
+                        <input type="number" id="quantity4" name="quantity" min="1" placeholder="Enter quantity" required>
+                    </div>
+                    <button type="submit" class="buy-btn">Bili Na!</button>
+                </form>
+                <div class="loading" id="loading4">
+                    <div class="loading-spinner"></div>
+                </div>
+                <div id="response4" class="response"></div>
+            </div>
+
+            <!-- Hany -->
+            <div class="snack-card">
+                <div class="snack-header">
+                    <div class="snack-name">Hany</div>
+                    <div class="snack-price">₱7 per pack</div>
+                </div>
+                <img src="https://www.srssulit.com/wp-content/uploads/products/8113-1.png" 
+                     alt="Hany" class="snack-image">
+                <form class="snack-form">
+                    <input type="hidden" name="snack" value="Hany">
+                    <input type="hidden" name="price" value="7">
+                    <div class="form-group">
+                        <label for="cash5">Cash Amount (₱):</label>
+                        <input type="number" id="cash5" name="cash" min="0" step="0.01" placeholder="Enter cash amount" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity5">Quantity:</label>
+                        <input type="number" id="quantity5" name="quantity" min="1" placeholder="Enter quantity" required>
+                    </div>
+                    <button type="submit" class="buy-btn">Bili Na!</button>
+                </form>
+                <div class="loading" id="loading5">
+                    <div class="loading-spinner"></div>
+                </div>
+                <div id="response5" class="response"></div>
+            </div>
+
+            <!-- Stick-O -->
+            <div class="snack-card">
+                <div class="snack-header">
+                    <div class="snack-name">Stick-O</div>
+                    <div class="snack-price">₱5 per pack</div>
+                </div>
+                <img src="https://imartgrocersph.com/wp-content/uploads/2020/09/Stik-O-Chocolate-Wafer-Stick-850g.png" 
+                     alt="Stick-O" class="snack-image">
+                <form class="snack-form">
+                    <input type="hidden" name="snack" value="Stick-O">
+                    <input type="hidden" name="price" value="5">
+                    <div class="form-group">
+                        <label for="cash6">Cash Amount (₱):</label>
+                        <input type="number" id="cash6" name="cash" min="0" step="0.01" placeholder="Enter cash amount" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity6">Quantity:</label>
+                        <input type="number" id="quantity6" name="quantity" min="1" placeholder="Enter quantity" required>
+                    </div>
+                    <button type="submit" class="buy-btn">Bili Na!</button>
+                </form>
+                <div class="loading" id="loading6">
+                    <div class="loading-spinner"></div>
+                </div>
+                <div id="response6" class="response"></div>
+            </div>
+        </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add event listeners to all forms
+            document.querySelectorAll('.snack-form').forEach((form, index) => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const formNumber = index + 1;
+                    const responseDiv = document.getElementById(`response${formNumber}`);
+                    const loadingDiv = document.getElementById(`loading${formNumber}`);
+                    const submitBtn = this.querySelector('.buy-btn');
+                    
+                    // Show loading, hide previous response
+                    loadingDiv.style.display = 'block';
+                    responseDiv.style.display = 'none';
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Processing...';
+                    
+                    // Get form data
+                    const formData = new FormData(this);
+                    const snack = formData.get('snack');
+                    const price = parseFloat(formData.get('price'));
+                    const quantity = parseInt(formData.get('quantity'));
+                    const cash = parseFloat(formData.get('cash'));
+                    
+                    // Calculate transaction details
+                    const totalCost = price * quantity;
+                    const change = cash - totalCost;
+                    
+                    // Simulate API call with a timeout
+                    setTimeout(() => {
+                        // Hide loading
+                        loadingDiv.style.display = 'none';
+                        
+                        // Display response
+                        responseDiv.style.display = 'block';
+                        
+                        if (cash >= totalCost && quantity > 0) {
+                            responseDiv.className = 'response success';
+                            responseDiv.innerHTML = `
+                                <strong>✅ Transaction Successful!</strong><br>
+                                <strong>Snack:</strong> ${snack}<br>
+                                <strong>Quantity:</strong> ${quantity}<br>
+                                <strong>Total Cost:</strong> ₱${totalCost.toFixed(2)}<br>
+                                <strong>Cash Given:</strong> ₱${cash.toFixed(2)}<br>
+                                <strong>Change:</strong> ₱${change.toFixed(2)}<br>
+                                <em>Salamat sa pagbili!</em>
+                            `;
+                        } else {
+                            responseDiv.className = 'response error';
+                            let errorMessage = '';
+                            
+                            if (cash < totalCost) {
+                                errorMessage = 'Insufficient cash. Please add more money.';
+                            } else if (quantity <= 0) {
+                                errorMessage = 'Invalid quantity. Please enter a positive number.';
+                            } else {
+                                errorMessage = 'Transaction failed. Please check your inputs.';
+                            }
+                            
+                            responseDiv.innerHTML = `
+                                <strong>❌ Transaction Failed!</strong><br>
+                                <strong>Error:</strong> ${errorMessage}<br>
+                                <em>Paki-check ang iyong input.</em>
+                            `;
+                        }
+                        
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Bili Na!';
+                    }, 1000); // Simulate 1 second delay for API call
+                });
+            });
+        });
+    </script>
+</body>
+</html>
